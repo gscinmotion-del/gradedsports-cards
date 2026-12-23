@@ -1,0 +1,54 @@
+---
+interface Props {
+  variant: 'hero-banner' | 'mid-article';
+}
+
+const { variant } = Astro.props;
+const label =
+  variant === 'hero-banner'
+    ? 'Sponsored Partner Banner Slot (Slim Below-Hero Placement)'
+    : 'Mid-Article Ad Slot (Static Non-Sticky Placement)';
+---
+
+<aside class:list={['ad-slot', variant]} aria-label="Advertisement">
+  <span class="ad-kicker">AD / PARTNER SLOT</span>
+  <p class="ad-label">{label}</p>
+</aside>
+
+<style>
+  .ad-slot {
+    width: 100%;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    text-align: center;
+    margin: 14px 0;
+  }
+
+  .ad-slot.hero-banner {
+    min-height: 58px;
+  }
+
+  .ad-slot.mid-article {
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ad-kicker {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #64748b;
+  }
+
+  .ad-label {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: #475569;
+    font-weight: 600;
+  }
+</style>

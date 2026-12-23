@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import DealCheckCalculator from '../components/DealCheckCalculator.astro';
+---
+
+<BaseLayout title="Deal Check Tool — Gradedsports Cards" currentPath="/tool">
+  <section class="tool-intro">
+    <span class="pill">FREE COLLECTOR TOOL</span>
+    <h1>Ask vs. Sold Comp Deal Check</h1>
+    <p>Enter Era, Grader, Card Type, Asking Price, and Recent Comp before buying.</p>
+  </section>
+
+  <AdSlot variant="hero-banner" />
+
+  <DealCheckCalculator />
+</BaseLayout>
+
+<style>
+  .tool-intro h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    margin: 8px 0 4px;
+    color: var(--bg-navy);
+  }
+
+  .tool-intro p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+</style>

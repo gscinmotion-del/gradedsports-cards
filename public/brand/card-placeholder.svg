@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" fill="none">
+  <rect width="320" height="420" rx="18" fill="#0B1936"/>
+  <rect x="18" y="18" width="284" height="58" rx="10" fill="#B91C1C" stroke="#FACC15" stroke-width="2"/>
+  <text x="160" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF">GSC.C VERIFIED SLAB</text>
+  <rect x="22" y="92" width="276" height="306" rx="12" fill="#122754" stroke="#D4AF37" stroke-width="2.5"/>
+  <circle cx="160" cy="215" r="56" fill="#0B1936" stroke="#FACC15" stroke-width="3"/>
+  <text x="160" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="26" fill="#FACC15">10</text>
+  <text x="160" y="345" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#CBD5E1">GRADED PICK PLACEHOLDER</text>
+</svg>

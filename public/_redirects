@@ -1,0 +1,7 @@
+# ==============================================================================
+# www.gradedsports.cards — _redirects Starter Comments Only
+# ==============================================================================
+# IMPORTANT: Do NOT overwrite live Cloudflare Pages redirects or Cloudflare
+# Redirect Rules during merge/deploy. Preserve all live app/store redirects
+# (/dgr, /gd, /doku, /iq, /crossword, /gc), /app-ads.txt, Privacy/Terms/Support
+# URLs, and /.well-known/ files from the live deployment.

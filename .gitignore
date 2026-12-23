@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+*.p8
+*.p12
+*.pem
+.DS_Store
+*.log

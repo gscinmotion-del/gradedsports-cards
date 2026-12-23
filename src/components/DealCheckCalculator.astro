@@ -1,0 +1,298 @@
+<section class="calc-card" aria-label="Deal Check Calculator">
+  <h2 class="section-heading">Deal Check Calculator</h2>
+  <p class="calc-sub">Compare any seller's asking price against recent sold comps before you buy.</p>
+
+  <form id="deal-check-form" class="calc-grid">
+    <label class="field">
+      <span>Era</span>
+      <select id="calc-era" name="era">
+        <option value="Vintage (Pre-1980)">Vintage (Pre-1980)</option>
+        <option value="Junk Wax / 90s (1980-1999)">Junk Wax / 90s (1980–1999)</option>
+        <option value="Modern (2000-Present)" selected>Modern (2000–Present)</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Grader</span>
+      <select id="calc-grader" name="grader">
+        <option value="PSA" selected>PSA</option>
+        <option value="SGC">SGC</option>
+        <option value="BGS">BGS</option>
+        <option value="Raw">Raw (Ungraded)</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Card Type</span>
+      <select id="calc-type" name="cardType">
+        <option value="Flagship Rookie" selected>Flagship Rookie</option>
+        <option value="Numbered Parallel">Numbered Parallel</option>
+        <option value="Hall of Fame Base">Hall of Fame Base</option>
+        <option value="Auto / Patch">Auto / Patch</option>
+      </select>
+    </label>
+
+    <div class="price-row">
+      <label class="field">
+        <span>Asking Price ($)</span>
+        <input id="calc-ask" type="number" min="1" step="1" value="85" required />
+      </label>
+
+      <label class="field">
+        <span>Recent Sold Comp ($)</span>
+        <input id="calc-comp" type="number" min="1" step="1" value="100" required />
+      </label>
+    </div>
+
+    <div id="calc-output" class="calc-result" role="status" aria-live="polite">
+      <span id="verdict-badge" class="verdict-badge strong">STRONG BUY • 15.0% BELOW COMP</span>
+      <p id="verdict-detail" class="verdict-detail">
+        Modern (2000-Present) • PSA Flagship Rookie at $85 vs. $100 comp ($15 under market).
+      </p>
+    </div>
+
+    <a href="#epn-placeholder-deal-comps" class="btn-primary epn-cta" rel="sponsored nofollow">
+      Verify Live Sold Comps on eBay (EPN Placeholder)
+    </a>
+  </form>
+
+  <div class="waitlist-card">
+    <span class="waitlist-pill">STANDALONE INVESTING APP</span>
+    <h3>Track Your Slab Portfolio &amp; Deal Alerts</h3>
+    <p>
+      Want pop-report tracking, instant sold-comp alerts, and deal scans on iOS &amp; Android? Join the early
+      waitlist for our standalone card investing app (launching separately from our puzzle games).
+    </p>
+    <form id="waitlist-form" class="waitlist-form">
+      <input
+        id="waitlist-email"
+        type="email"
+        placeholder="you@example.com"
+        aria-label="Email for standalone investing app waitlist"
+        required
+      />
+      <button type="submit" class="btn-waitlist">Join Waitlist</button>
+    </form>
+    <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('deal-check-form');
+  const eraEl = document.getElementById('calc-era') as HTMLSelectElement | null;
+  const graderEl = document.getElementById('calc-grader') as HTMLSelectElement | null;
+  const typeEl = document.getElementById('calc-type') as HTMLSelectElement | null;
+  const askEl = document.getElementById('calc-ask') as HTMLInputElement | null;
+  const compEl = document.getElementById('calc-comp') as HTMLInputElement | null;
+  const badgeEl = document.getElementById('verdict-badge');
+  const detailEl = document.getElementById('verdict-detail');
+
+  function updateCalc() {
+    if (!eraEl || !graderEl || !typeEl || !askEl || !compEl || !badgeEl || !detailEl) return;
+    const ask = Number(askEl.value);
+    const comp = Number(compEl.value);
+
+    if (!Number.isFinite(ask) || !Number.isFinite(comp) || comp <= 0 || ask <= 0) {
+      badgeEl.className = 'verdict-badge pass';
+      badgeEl.textContent = 'ENTER VALID PRICES';
+      detailEl.textContent = 'Enter positive dollar amounts for Asking Price and Recent Sold Comp.';
+      return;
+    }
+
+    const diff = comp - ask;
+    const pct = (diff / comp) * 100;
+    const absPct = Math.abs(pct).toFixed(1);
+
+    let badgeClass = 'fair';
+    let headline = `FAIR VALUE • ${absPct}% SPREAD`;
+    if (pct >= 10) {
+      badgeClass = 'strong';
+      headline = `STRONG BUY • ${absPct}% BELOW COMP`;
+    } else if (pct <= -10) {
+      badgeClass = 'pass';
+      headline = `PASS • ${absPct}% ABOVE COMP`;
+    }
+
+    const direction = diff >= 0 ? `$${diff.toFixed(0)} under market` : `$${Math.abs(diff).toFixed(0)} over market`;
+    badgeEl.className = `verdict-badge ${badgeClass}`;
+    badgeEl.textContent = headline;
+    detailEl.textContent = `${eraEl.value} • ${graderEl.value} ${typeEl.value} at $${ask.toFixed(0)} vs. $${comp.toFixed(0)} comp (${direction}).`;
+  }
+
+  form?.addEventListener('input', updateCalc);
+  form?.addEventListener('change', updateCalc);
+
+  const waitlistForm = document.getElementById('waitlist-form') as HTMLFormElement | null;
+  const waitlistEmail = document.getElementById('waitlist-email') as HTMLInputElement | null;
+  const waitlistStatus = document.getElementById('waitlist-status');
+
+  waitlistForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!waitlistEmail || !waitlistStatus) return;
+    const email = waitlistEmail.value.trim();
+    if (!email) return;
+    waitlistStatus.textContent = `Waitlist preview saved locally for ${email} (wiring backend pre-Jan 1).`;
+    waitlistForm.reset();
+  });
+</script>
+
+<style>
+  .calc-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 16px;
+  }
+
+  .calc-sub {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .calc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--bg-navy);
+  }
+
+  .field select,
+  .field input {
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: var(--text-main);
+  }
+
+  .calc-result {
+    background: var(--bg-navy-deep);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--gold-accent);
+  }
+
+  .verdict-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .verdict-badge.strong {
+    background: rgba(22, 163, 74, 0.22);
+    color: #86efac;
+  }
+
+  .verdict-badge.fair {
+    background: rgba(250, 204, 21, 0.2);
+    color: var(--gold-bright);
+  }
+
+  .verdict-badge.pass {
+    background: rgba(185, 28, 28, 0.28);
+    color: #fca5a5;
+  }
+
+  .verdict-detail {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+  }
+
+  .epn-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .waitlist-card {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    color: #713f12;
+  }
+
+  .waitlist-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-navy);
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+
+  .waitlist-card h3 {
+    margin: 0 0 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    color: var(--bg-navy);
+  }
+
+  .waitlist-card p {
+    margin: 0 0 10px;
+    font-size: 0.84rem;
+    color: #713f12;
+  }
+
+  .waitlist-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .waitlist-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d97706;
+    background: #ffffff;
+    font-size: 0.9rem;
+    color: var(--text-main);
+  }
+
+  .btn-waitlist {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--bg-navy);
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .waitlist-status {
+    margin: 8px 0 0 !important;
+    font-size: 0.78rem !important;
+    font-weight: 700;
+    color: var(--bg-navy) !important;
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CardPickTile from '../components/CardPickTile.astro';
+import { RECOMMENDED_CARDS } from '../data/recommendedCards';
+import { TRUTH_ABOUT_HOBBY_POSTS } from '../data/truthAboutHobbyPosts';
+
+const leadStory = TRUTH_ABOUT_HOBBY_POSTS[0];
+const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
+---
+
+<BaseLayout title="Gradedsports Cards — Daily Magazine" currentPath="/">
+  <section class="hero-magazine">
+    <span class="pill">DAILY MAGAZINE • ISSUE #1</span>
+    <h1>{leadStory.title}</h1>
+    <p class="hero-dek">{leadStory.dek}</p>
+    <p class="byline">By <strong>{leadStory.author}</strong> • {leadStory.publishedLabel} • {leadStory.readTime}</p>
+    <div class="hero-actions">
+      <a href={`/blog/${leadStory.slug}`} class="btn-primary">Read Lead Story</a>
+      <a href="/tool" class="btn-secondary">Check a Deal</a>
+    </div>
+  </section>
+
+  <!-- 1 slim banner below hero -->
+  <AdSlot variant="hero-banner" />
+
+  <section class="mag-section">
+    <div class="section-row">
+      <h2 class="section-heading">Recommended Cards</h2>
+      <a href="/cards" class="see-all">All Picks →</a>
+    </div>
+    <div class="cards-strip" role="region" aria-label="Recommended Cards Swipe Strip">
+      {RECOMMENDED_CARDS.map((card) => (
+        <CardPickTile card={card} layout="strip" />
+      ))}
+    </div>
+  </section>
+
+  <section class="mag-section">
+    <div class="section-row">
+      <h2 class="section-heading">The Truth About the Hobby</h2>
+      <span class="series-tag">Issues #2–#5</span>
+    </div>
+    <div class="stack">
+      {feedPosts.map((post) => (
+        <a href={`/blog/${post.slug}`} class="post-row">
+          <span class="post-num">#{post.number}</span>
+          <div class="post-copy">
+            <h3>{post.title}</h3>
+            <p class="post-dek">{post.dek}</p>
+            <p class="post-meta">By {post.author} • {post.readTime}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="tool-teaser">
+    <h2>Buying a Slab Today?</h2>
+    <p>Run Asking Price vs. Sold Comps in 10 seconds before you make an offer.</p>
+    <a href="/tool" class="btn-primary">Open Deal Check Tool</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-magazine {
+    background: var(--bg-navy);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    border: 1.5px solid var(--gold-accent);
+  }
+
+  .hero-magazine h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin: 10px 0 8px;
+    color: #ffffff;
+  }
+
+  .hero-dek {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+    color: #cbd5e1;
+  }
+
+  .byline {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: var(--gold-bright);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mag-section {
+    margin-top: 20px;
+  }
+
+  .section-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .see-all {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--bg-navy);
+    text-decoration: none;
+  }
+
+  .series-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .cards-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .post-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    text-decoration: none;
+  }
+
+  .post-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-navy);
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .post-copy {
+    min-width: 0;
+  }
+
+  .post-row h3 {
+    margin: 0 0 3px;
+    font-size: 0.96rem;
+    line-height: 1.25;
+    color: var(--bg-navy);
+  }
+
+  .post-dek {
+    margin: 0 0 4px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .post-meta {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .tool-teaser {
+    margin-top: 22px;
+    background: #fefce8;
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .tool-teaser h2 {
+    margin: 0 0 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    color: var(--bg-navy);
+  }
+
+  .tool-teaser p {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+</style>

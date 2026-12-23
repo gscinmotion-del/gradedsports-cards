@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { TRUTH_ABOUT_HOBBY_POSTS, type HobbyPost } from '../../data/truthAboutHobbyPosts';
+
+export function getStaticPaths() {
+  return TRUTH_ABOUT_HOBBY_POSTS.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prevPost: index > 0 ? TRUTH_ABOUT_HOBBY_POSTS[index - 1] : null,
+      nextPost: index < TRUTH_ABOUT_HOBBY_POSTS.length - 1 ? TRUTH_ABOUT_HOBBY_POSTS[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: HobbyPost;
+  prevPost: HobbyPost | null;
+  nextPost: HobbyPost | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+---
+
+<BaseLayout
+  title={`${post.title} — Gradedsports Cards`}
+  description={post.dek}
+  currentPath={`/blog/${post.slug}`}
+>
+  <article class="article-shell">
+    <a href="/" class="back-link">← Back to Daily Magazine</a>
+    <span class="pill">THE TRUTH ABOUT THE HOBBY • #{post.number}</span>
+    <h1>{post.title}</h1>
+    <p class="article-dek">{post.dek}</p>
+    <p class="article-byline">By <strong>{post.author}</strong> • {post.publishedLabel} • {post.readTime}</p>
+
+    <img src={post.image} alt={post.title} class="article-hero-img" width="800" height="420" />
+
+    {post.introParagraphs.map((paragraph) => (
+      <p class="article-p">{paragraph}</p>
+    ))}
+
+    <!-- 1 mid-article banner -->
+    <AdSlot variant="mid-article" />
+
+    {post.bodyParagraphs.map((paragraph) => (
+      <p class="article-p">{paragraph}</p>
+    ))}
+
+    <aside class="takeaway-box">
+      <strong>Key Takeaway</strong>
+      <p>{post.keyTakeaway}</p>
+    </aside>
+
+    <div class="article-ctas">
+      <a href="#epn-placeholder-article" class="btn-primary" rel="sponsored nofollow">{post.epnCtaLabel}</a>
+      <a href="#amazon-placeholder-article" class="btn-secondary" rel="sponsored nofollow">{post.amazonGearLabel}</a>
+    </div>
+
+    <nav class="story-nav" aria-label="Story Navigation">
+      {prevPost && (
+        <a href={`/blog/${prevPost.slug}`} class="story-nav-link prev">
+          <span class="nav-kicker">← Previous (#{prevPost.number})</span>
+          <span class="nav-title">{prevPost.title}</span>
+        </a>
+      )}
+      {nextPost ? (
+        <a href={`/blog/${nextPost.slug}`} class="story-nav-link next">
+          <span class="nav-kicker">Next Story (#{nextPost.number}) →</span>
+          <span class="nav-title">{nextPost.title}</span>
+        </a>
+      ) : (
+        <a href="/cards" class="story-nav-link next">
+          <span class="nav-kicker">End of Pre-Age 13 Series →</span>
+          <span class="nav-title">Explore Recommended Card Picks &amp; Deal Tool</span>
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--bg-navy);
+    text-decoration: none;
+  }
+
+  .article-shell h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin: 10px 0 8px;
+    color: var(--bg-navy);
+  }
+
+  .article-dek {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .article-byline {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .article-hero-img {
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .article-p {
+    margin: 0 0 12px;
+    font-size: 0.96rem;
+    color: var(--text-main);
+  }
+
+  .takeaway-box {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border-left: 4px solid var(--gold-accent);
+    background: #fefce8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .takeaway-box p {
+    margin: 4px 0 0;
+  }
+
+  .article-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .story-nav {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .story-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: #f8fafc;
+    text-decoration: none;
+  }
+
+  .story-nav-link.next {
+    background: var(--bg-navy);
+    border-color: var(--gold-accent);
+  }
+
+  .nav-kicker {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .story-nav-link.next .nav-kicker {
+    color: var(--gold-bright);
+  }
+
+  .nav-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--bg-navy);
+  }
+
+  .story-nav-link.next .nav-title {
+    color: #ffffff;
+  }
+</style>

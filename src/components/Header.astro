@@ -1,0 +1,134 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const isBlog = currentPath.startsWith('/blog');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="Gradedsports Cards Home">
+      <img
+        src="/brand/gsc-c-slab.svg"
+        alt="GSC.C Graded Slab Mark"
+        width="30"
+        height="38"
+        class="brand-slab"
+      />
+      <div class="brand-text">
+        <span class="brand-title">Gradedsports Cards</span>
+        <span class="brand-sub">Daily Magazine • Ethan Jaynes</span>
+      </div>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/cards" class:list={['nav-link', { active: currentPath === '/cards' }]}>Cards</a>
+      <a
+        href="/blog/who-i-am-and-where-this-series-is-going"
+        class:list={['nav-link', { active: isBlog }]}
+      >
+        Blog
+      </a>
+      <a href="/tool" class:list={['nav-link', { active: currentPath === '/tool' }]}>Tool</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-navy-deep);
+    color: #ffffff;
+    border-bottom: 2px solid var(--gold-accent);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .brand-slab {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    color: var(--gold-bright);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .nav-link {
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-link.active,
+  .nav-link:hover {
+    background: rgba(250, 204, 21, 0.16);
+    color: var(--gold-bright);
+  }
+
+  @media (max-width: 390px) {
+    .brand-sub {
+      display: none;
+    }
+
+    .nav-link {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

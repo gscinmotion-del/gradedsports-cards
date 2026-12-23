@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CardPickTile from '../components/CardPickTile.astro';
+import { CARD_CATEGORIES, RECOMMENDED_CARDS } from '../data/recommendedCards';
+---
+
+<BaseLayout title="Recommended Card Picks — Gradedsports Cards" currentPath="/cards">
+  <section class="cards-header">
+    <span class="pill">CURATED PICKS • BY ETHAN JAYNES</span>
+    <h1>Recommended Graded Cards</h1>
+    <p>Filter by Vintage Blue-Chips, Modern Low-Pop, or Under $100 picks.</p>
+  </section>
+
+  <AdSlot variant="hero-banner" />
+
+  <div class="filter-bar" role="group" aria-label="Card Categories">
+    {CARD_CATEGORIES.map((category, index) => (
+      <button
+        type="button"
+        class:list={['filter-btn', { active: index === 0 }]}
+        data-filter={category}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        {category}
+      </button>
+    ))}
+  </div>
+
+  <div id="cards-list" class="cards-stack">
+    {RECOMMENDED_CARDS.map((card) => (
+      <CardPickTile card={card} layout="stack" />
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.card-pick');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'All';
+      buttons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+      cards.forEach((card) => {
+        const match = selected === 'All' || card.dataset.category === selected;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .cards-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    margin: 8px 0 4px;
+    color: var(--bg-navy);
+  }
+
+  .cards-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+
+  .filter-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--bg-navy);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--bg-navy);
+    color: var(--gold-bright);
+    border-color: var(--gold-accent);
+  }
+
+  .cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+</style>
