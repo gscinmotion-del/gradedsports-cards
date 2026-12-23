@@ -14,6 +14,37 @@ const {
   description = 'Daily Magazine for graded sports cards, verified deal checks, and The Truth About the Hobby by Ethan Jaynes.',
   currentPath = '/',
 } = Astro.props;
+
+const siteUrl = 'https://www.gradedsports.cards';
+const ogAvatarUrl = `${siteUrl}/brand/og-avatar.png`;
+const logoUrl = `${siteUrl}/brand/icon-512.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'Gradedsports Cards',
+      url: siteUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: logoUrl,
+        width: 512,
+        height: 512,
+      },
+      image: ogAvatarUrl,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Gradedsports Cards',
+      description,
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -21,6 +52,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141619" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Ethan Jaynes" />
@@ -28,12 +60,17 @@ const {
     <meta property="og:site_name" content="Gradedsports Cards" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/brand/og-avatar.png" />
+    <meta property="og:image" content={ogAvatarUrl} />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:image" content="/brand/og-avatar.png" />
-    <link rel="icon" type="image/svg+xml" href="/brand/gsc-c-slab.svg" />
-    <link rel="icon" type="image/png" href="/brand/favicon.png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta name="twitter:image" content={ogAvatarUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <Header currentPath={currentPath} />

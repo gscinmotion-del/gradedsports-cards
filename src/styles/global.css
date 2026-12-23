@@ -1,15 +1,16 @@
 :root {
-  --bg-page: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-navy: #0b1936;
-  --bg-navy-deep: #051233;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --border-subtle: #e2e8f0;
+  --bg-page: #141619;
+  --bg-surface: #1b1e23;
+  --bg-surface-elevated: #232830;
+  --bg-navy: #1b1e23;
+  --bg-navy-deep: #0f1114;
+  --text-main: #f1f5f9;
+  --text-muted: #9ca3af;
+  --border-subtle: #2b303a;
   --gold-accent: #d4af37;
   --gold-bright: #facc15;
   --slab-red: #b91c1c;
-  --emerald: #16a34a;
+  --emerald: #4ade80;
   --radius-card: 16px;
 }
 
@@ -54,7 +55,7 @@ a {
   padding: 10px 18px;
   border-radius: 12px;
   background: var(--gold-bright);
-  color: var(--bg-navy-deep);
+  color: #111317;
   font-weight: 800;
   font-size: 0.95rem;
   text-decoration: none;
@@ -69,12 +70,12 @@ a {
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 12px;
-  background: var(--bg-surface);
-  color: var(--bg-navy);
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
-  border: 1.5px solid var(--border-subtle);
+  border: 1.5px solid #363d49;
   cursor: pointer;
 }
 
@@ -82,11 +83,12 @@ a {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background: #fef3c7;
-  color: #92400e;
+  background: rgba(250, 204, 21, 0.14);
+  color: var(--gold-bright);
+  border: 1px solid rgba(212, 175, 55, 0.35);
 }
 
 .section-heading {
@@ -94,5 +96,5 @@ a {
   font-size: 1.35rem;
   font-weight: 700;
   margin: 0 0 12px;
-  color: var(--bg-navy);
+  color: #ffffff;
 }

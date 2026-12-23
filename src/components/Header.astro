@@ -11,10 +11,8 @@ const isBlog = currentPath.startsWith('/blog');
   <div class="container header-inner">
     <a href="/" class="brand-link" aria-label="Gradedsports Cards Home">
       <img
-        src="/brand/gsc-c-slab.svg"
+        src="/brand/gsc-c-slab.png"
         alt="GSC.C Graded Slab Mark"
-        width="30"
-        height="38"
         class="brand-slab"
       />
       <div class="brand-text">
@@ -43,7 +41,7 @@ const isBlog = currentPath.startsWith('/blog');
     z-index: 50;
     background: var(--bg-navy-deep);
     color: #ffffff;
-    border-bottom: 2px solid var(--gold-accent);
+    border-bottom: 1.5px solid var(--gold-accent);
   }
 
   .header-inner {
@@ -64,10 +62,13 @@ const isBlog = currentPath.startsWith('/blog');
   }
 
   .brand-slab {
+    height: 36px;
+    width: auto;
     flex-shrink: 0;
     background: transparent;
     border: none;
     padding: 0;
+    object-fit: contain;
   }
 
   .brand-text {
