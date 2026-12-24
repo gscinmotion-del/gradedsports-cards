@@ -51,7 +51,10 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
           <div class="post-copy">
             <h3>{post.title}</h3>
             <p class="post-dek">{post.dek}</p>
-            <p class="post-meta">By {post.author} • {post.readTime}</p>
+            <p class="post-meta">
+              <span>By {post.author}</span>
+              <span class="read-cue">{post.readTime}</span>
+            </p>
           </div>
         </a>
       ))}
@@ -153,16 +156,19 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-recessed);
+    border: 1px solid var(--border-recessed);
+    border-left: 3px solid var(--border-strong);
     border-radius: 14px;
     padding: 12px;
     text-decoration: none;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
   .post-row:hover {
-    border-color: var(--slab-red-border);
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+    border-left-color: var(--slab-red);
   }
 
   .post-num {
@@ -199,9 +205,21 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
 
   .post-meta {
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);
+  }
+
+  .read-cue {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: #cbd5e1;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7rem;
   }
 
   .tool-teaser {

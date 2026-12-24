@@ -1,14 +1,19 @@
 :root {
-  --bg-page: #141619;
-  --bg-surface: #1b1e23;
-  --bg-surface-elevated: #232830;
-  --bg-navy: #1b1e23;
-  --bg-navy-deep: #0f1114;
+  --bg-page: #111317;
+  --bg-surface-recessed: #171a20;
+  --bg-surface: #1e222a;
+  --bg-surface-elevated: #262c36;
+  --bg-navy: #1e222a;
+  --bg-navy-deep: #0e1014;
   --text-main: #f1f5f9;
   --text-muted: #9ca3af;
-  --border-subtle: #2b303a;
+  --border-recessed: #262b35;
+  --border-subtle: #2e3440;
+  --border-strong: #3a4250;
   --gold-accent: #c9a84c;
   --gold-bright: #e0c36a;
+  --gold-brushed: linear-gradient(180deg, #d8b75c 0%, #c19b3e 100%);
+  --gold-brushed-hover: linear-gradient(180deg, #e2c36b 0%, #cca646 100%);
   --slab-red: #be0000;
   --slab-red-soft: rgba(190, 0, 0, 0.14);
   --slab-red-border: rgba(190, 0, 0, 0.5);
@@ -56,19 +61,20 @@ a {
   min-height: 38px;
   padding: 7px 14px;
   border-radius: 10px;
-  background: rgba(201, 168, 76, 0.16);
-  color: #f3dfa2;
-  font-weight: 700;
+  background: var(--gold-brushed);
+  color: #121417;
+  font-weight: 800;
   font-size: 0.86rem;
   text-decoration: none;
-  border: 1px solid rgba(201, 168, 76, 0.55);
+  border: 1px solid #b58f33;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .btn-primary:hover {
-  background: rgba(201, 168, 76, 0.24);
-  border-color: var(--slab-red);
+  background: var(--gold-brushed-hover);
+  border-color: #d8b75c;
 }
 
 .btn-secondary {
@@ -78,18 +84,20 @@ a {
   min-height: 38px;
   padding: 7px 14px;
   border-radius: 10px;
-  background: var(--bg-surface-elevated);
-  color: var(--text-main);
+  background: transparent;
+  color: #e2e8f0;
   font-weight: 700;
   font-size: 0.86rem;
   text-decoration: none;
-  border: 1px solid #363d49;
+  border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
   border-color: var(--slab-red-border);
+  color: #ffffff;
 }
 
 .pill {
