@@ -24,12 +24,12 @@ const { post, prevPost, nextPost } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${post.title} — Gradedsports Cards`}
+  title={`${post.title} — GradedSports.Cards`}
   description={post.dek}
   currentPath={`/blog/${post.slug}`}
 >
   <article class="article-shell">
-    <a href="/" class="back-link">← Back to Daily Magazine</a>
+    <a href="/" class="back-link">← Back to GradedSports.Cards</a>
     <span class="pill">THE TRUTH ABOUT THE HOBBY • #{post.number}</span>
     <h1>{post.title}</h1>
     <p class="article-dek">{post.dek}</p>
@@ -132,8 +132,8 @@ const { post, prevPost, nextPost } = Astro.props;
   .takeaway-box {
     margin: 16px 0;
     padding: 12px 14px;
-    border-left: 4px solid var(--gold-accent);
-    background: rgba(212, 175, 55, 0.08);
+    border-left: 3px solid var(--slab-red);
+    background: var(--bg-surface-elevated);
     border-radius: 8px;
     font-size: 0.9rem;
     color: #f8fafc;
@@ -172,7 +172,7 @@ const { post, prevPost, nextPost } = Astro.props;
 
   .story-nav-link.next {
     background: var(--bg-navy-deep);
-    border-color: var(--gold-accent);
+    border-color: var(--slab-red-border);
   }
 
   .nav-kicker {

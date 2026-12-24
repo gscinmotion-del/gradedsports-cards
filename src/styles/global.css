@@ -7,9 +7,11 @@
   --text-main: #f1f5f9;
   --text-muted: #9ca3af;
   --border-subtle: #2b303a;
-  --gold-accent: #d4af37;
-  --gold-bright: #facc15;
-  --slab-red: #b91c1c;
+  --gold-accent: #c9a84c;
+  --gold-bright: #e0c36a;
+  --slab-red: #be0000;
+  --slab-red-soft: rgba(190, 0, 0, 0.14);
+  --slab-red-border: rgba(190, 0, 0, 0.5);
   --emerald: #4ade80;
   --radius-card: 16px;
 }
@@ -51,44 +53,61 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: var(--gold-bright);
-  color: #111317;
-  font-weight: 800;
-  font-size: 0.95rem;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(201, 168, 76, 0.16);
+  color: #f3dfa2;
+  font-weight: 700;
+  font-size: 0.86rem;
   text-decoration: none;
-  border: none;
+  border: 1px solid rgba(201, 168, 76, 0.55);
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: rgba(201, 168, 76, 0.24);
+  border-color: var(--slab-red);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 12px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
   background: var(--bg-surface-elevated);
   color: var(--text-main);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   text-decoration: none;
-  border: 1.5px solid #363d49;
+  border: 1px solid #363d49;
   cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--slab-red-border);
 }
 
 .pill {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  background: rgba(250, 204, 21, 0.14);
-  color: var(--gold-bright);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  letter-spacing: 0.04em;
+  background: rgba(201, 168, 76, 0.08);
+  color: #d8c280;
+  border: 1px solid rgba(201, 168, 76, 0.28);
+}
+
+.pill-slab {
+  background: var(--slab-red-soft);
+  color: #f1f5f9;
+  border: 1px solid var(--slab-red-border);
 }
 
 .section-heading {

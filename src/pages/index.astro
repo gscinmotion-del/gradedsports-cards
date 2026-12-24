@@ -9,15 +9,18 @@ const leadStory = TRUTH_ABOUT_HOBBY_POSTS[0];
 const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
 ---
 
-<BaseLayout title="Gradedsports Cards — Daily Magazine" currentPath="/">
+<BaseLayout title="GradedSports.Cards — Graded Sports Card Investing & Comps" currentPath="/">
   <section class="hero-magazine">
-    <span class="pill">DAILY MAGAZINE • ISSUE #1</span>
+    <span class="pill pill-slab">SPORTS CARD INVESTING • PSA / SGC / BGS COMPS</span>
     <h1>{leadStory.title}</h1>
-    <p class="hero-dek">{leadStory.dek}</p>
+    <p class="hero-dek">
+      No-hype market analysis for graded sports cards, verified PSA/SGC/BGS comps, and disciplined vintage &amp;
+      modern card investing—starting with how a kid chasing cardboard in Utah learned what actually holds value.
+    </p>
     <p class="byline">By <strong>{leadStory.author}</strong> • {leadStory.publishedLabel} • {leadStory.readTime}</p>
     <div class="hero-actions">
       <a href={`/blog/${leadStory.slug}`} class="btn-primary">Read Lead Story</a>
-      <a href="/tool" class="btn-secondary">Check a Deal</a>
+      <a href="/tool" class="btn-secondary">Use our investment tool</a>
     </div>
   </section>
 
@@ -68,7 +71,8 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
     color: #ffffff;
     border-radius: 18px;
     padding: 18px;
-    border: 1.5px solid var(--gold-accent);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--slab-red);
   }
 
   .hero-magazine h1 {
@@ -88,7 +92,11 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
   .byline {
     margin: 0 0 14px;
     font-size: 0.8rem;
-    color: var(--gold-bright);
+    color: var(--text-muted);
+  }
+
+  .byline strong {
+    color: #f1f5f9;
   }
 
   .hero-actions {
@@ -113,6 +121,11 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
     font-weight: 800;
     color: var(--gold-bright);
     text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .see-all:hover {
+    border-bottom-color: var(--slab-red);
   }
 
   .series-tag {
@@ -145,6 +158,11 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
     border-radius: 14px;
     padding: 12px;
     text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .post-row:hover {
+    border-color: var(--slab-red-border);
   }
 
   .post-num {
@@ -153,7 +171,7 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
     border-radius: 10px;
     background: var(--bg-navy-deep);
     color: var(--gold-bright);
-    border: 1px solid rgba(212, 175, 55, 0.35);
+    border: 1px solid var(--border-subtle);
     font-weight: 800;
     font-size: 0.85rem;
     display: inline-flex;
@@ -188,8 +206,9 @@ const feedPosts = TRUTH_ABOUT_HOBBY_POSTS.slice(1);
 
   .tool-teaser {
     margin-top: 22px;
-    background: rgba(212, 175, 55, 0.08);
-    border: 1.5px solid var(--gold-accent);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--slab-red);
     border-radius: 16px;
     padding: 16px;
   }

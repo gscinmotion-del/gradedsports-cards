@@ -5,7 +5,7 @@ import CardPickTile from '../components/CardPickTile.astro';
 import { CARD_CATEGORIES, RECOMMENDED_CARDS } from '../data/recommendedCards';
 ---
 
-<BaseLayout title="Recommended Card Picks — Gradedsports Cards" currentPath="/cards">
+<BaseLayout title="Recommended Card Picks — GradedSports.Cards" currentPath="/cards">
   <section class="cards-header">
     <span class="pill">CURATED PICKS • BY ETHAN JAYNES</span>
     <h1>Recommended Graded Cards</h1>
@@ -76,21 +76,22 @@ import { CARD_CATEGORIES, RECOMMENDED_CARDS } from '../data/recommendedCards';
   }
 
   .filter-btn {
-    min-height: 40px;
-    padding: 8px 14px;
+    min-height: 36px;
+    padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
     background: var(--bg-surface);
     color: var(--text-main);
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     cursor: pointer;
   }
 
   .filter-btn.active {
-    background: var(--gold-bright);
-    color: #111317;
-    border-color: var(--gold-bright);
+    background: var(--bg-surface-elevated);
+    color: #ffffff;
+    border-color: var(--slab-red);
+    box-shadow: inset 0 -2px 0 var(--slab-red);
   }
 
   .cards-stack {

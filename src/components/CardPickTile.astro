@@ -71,11 +71,11 @@ const { card, layout = 'stack' } = Astro.props;
   }
 
   .grade-badge {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
-    color: var(--gold-bright);
+    color: #e2e8f0;
     background: #262b34;
-    border: 1px solid #343b48;
+    border: 1px solid var(--slab-red-border);
     padding: 2px 7px;
     border-radius: 999px;
   }
@@ -116,10 +116,10 @@ const { card, layout = 'stack' } = Astro.props;
 
   .btn-epn,
   .btn-amz {
-    min-height: 36px;
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: 0.76rem;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.74rem;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
@@ -127,12 +127,18 @@ const { card, layout = 'stack' } = Astro.props;
   }
 
   .btn-epn {
-    background: var(--gold-bright);
-    color: #111317;
-    font-weight: 800;
+    background: rgba(201, 168, 76, 0.16);
+    color: #f3dfa2;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    font-weight: 700;
+  }
+
+  .btn-epn:hover {
+    border-color: var(--slab-red);
   }
 
   .btn-amz {
+    padding: 5px 9px;
     background: var(--bg-surface-elevated);
     color: var(--text-main);
     border: 1px solid #363d49;

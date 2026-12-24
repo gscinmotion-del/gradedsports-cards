@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = 'Daily Magazine for graded sports cards, verified deal checks, and The Truth About the Hobby by Ethan Jaynes.',
+  description = 'No-hype market analysis for graded sports cards, real PSA/SGC/BGS comps, vintage & modern card investing, and The Truth About the Hobby by Ethan Jaynes.',
   currentPath = '/',
 } = Astro.props;
 
@@ -25,7 +25,7 @@ const jsonLd = {
     {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
-      name: 'Gradedsports Cards',
+      name: 'GradedSports.Cards',
       url: siteUrl,
       logo: {
         '@type': 'ImageObject',
@@ -39,7 +39,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
-      name: 'Gradedsports Cards',
+      name: 'GradedSports.Cards',
       description,
       publisher: { '@id': `${siteUrl}/#organization` },
     },
@@ -57,7 +57,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Ethan Jaynes" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gradedsports Cards" />
+    <meta property="og:site_name" content="GradedSports.Cards" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogAvatarUrl} />
