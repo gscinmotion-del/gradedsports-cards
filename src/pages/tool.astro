@@ -1,32 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
-import DealCheckCalculator from '../components/DealCheckCalculator.astro';
+import { HonestMultiplierTool } from '../components/tool/HonestMultiplierTool';
 ---
 
-<BaseLayout title="Deal Check Tool — GradedSports.Cards" currentPath="/tool">
-  <section class="tool-intro">
-    <span class="pill pill-slab">GRADED CARD DEAL CHECK • V0.1 ENGINE</span>
-    <h1>Ask vs. Sold Comp Deal Check</h1>
-    <p>Evaluate PSA, SGC, and BGS slabs or raw-to-grade submissions with break-even resale targets.</p>
-  </section>
+<BaseLayout
+  title="GSC Honest Investment Multiplier™ — GradedSports.Cards"
+  description="GSC Honest Investment Multiplier™ for scoring long-term basketball card investment demand."
+  currentPath="/tool"
+  wide={true}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,600;0,700;0,800;1,800;1,900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+
+  <HonestMultiplierTool client:load />
 
   <AdSlot variant="hero-banner" />
-
-  <DealCheckCalculator />
 </BaseLayout>
-
-<style>
-  .tool-intro h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.45rem;
-    margin: 8px 0 4px;
-    color: #ffffff;
-  }
-
-  .tool-intro p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-  }
-</style>

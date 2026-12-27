@@ -1,0 +1,534 @@
+{
+  "version": "3.0.0",
+  "toolMeta": {
+    "id": "tool_1_honest_multiplier",
+    "kicker": "Tool 1 of 2",
+    "name": "GSC Honest Investment Multiplier™",
+    "nextToolLabel": "Tool 2: Should I Even Grade This Card? → (Coming Next)",
+    "nextToolPreview": "Next up: real-world grading fees, the $130 Minimum Sold Rule, eBay ad/shipping drag, and PSA 9 downside math."
+  },
+  "sports": [
+    { "id": "basketball", "label": "Basketball", "active": true },
+    { "id": "baseball", "label": "Baseball", "active": false, "statusLabel": "Soon" },
+    { "id": "football", "label": "Football", "active": false, "statusLabel": "Soon" },
+    { "id": "tcg", "label": "TCG", "active": false, "statusLabel": "Soon" }
+  ],
+  "defaults": {
+    "sport": "basketball",
+    "rawCondition": null,
+    "playerTier": "goat",
+    "prospectMultiplier": "top20_eye_test",
+    "careerYear": "rookie",
+    "attributes": ["rare_hot_insert_set"],
+    "collectorMode": false
+  },
+  "rawConditions": {
+    "raw_small_issues": {
+      "id": "raw_small_issues",
+      "label": "Has Small Issues",
+      "shortLabel": "Has Small Issues",
+      "multiplier": 0.75,
+      "displayMultiplier": "0.75x"
+    },
+    "raw_damaged": {
+      "id": "raw_damaged",
+      "label": "Damaged",
+      "shortLabel": "Damaged",
+      "multiplier": 0.25,
+      "displayMultiplier": "0.25x"
+    }
+  },
+  "playerTiers": {
+    "goat": {
+      "id": "goat",
+      "label": "GOAT",
+      "shortLabel": "GOAT",
+      "multiplier": 25,
+      "displayMultiplier": "25x"
+    },
+    "hof": {
+      "id": "hof",
+      "label": "HOF",
+      "shortLabel": "HOF",
+      "multiplier": 10,
+      "displayMultiplier": "10x"
+    },
+    "star": {
+      "id": "star",
+      "label": "Star",
+      "shortLabel": "Star",
+      "multiplier": 5,
+      "displayMultiplier": "5x"
+    },
+    "prospect": {
+      "id": "prospect",
+      "label": "Prospect",
+      "shortLabel": "Prospect",
+      "multiplier": 1,
+      "displayMultiplier": "1x"
+    },
+    "common": {
+      "id": "common",
+      "label": "Common",
+      "shortLabel": "Common",
+      "multiplier": 0.75,
+      "displayMultiplier": "0.75x"
+    }
+  },
+  "prospectMultipliers": {
+    "generational": {
+      "id": "generational",
+      "label": "Generational Talent",
+      "shortLabel": "Generational",
+      "multiplier": 10,
+      "displayMultiplier": "10x"
+    },
+    "top20_eye_test": {
+      "id": "top20_eye_test",
+      "label": "Top-20 Draft (\"You See Something\")",
+      "shortLabel": "Top-20 Draft",
+      "multiplier": 3,
+      "displayMultiplier": "3x"
+    },
+    "role_risk": {
+      "id": "role_risk",
+      "label": "3-and-D / Defensive / Center Prospect",
+      "shortLabel": "3-and-D / Def / Center",
+      "multiplier": 0.75,
+      "displayMultiplier": "0.75x"
+    }
+  },
+  "careerYears": {
+    "rookie": {
+      "id": "rookie",
+      "label": "Rookie",
+      "shortLabel": "Rookie",
+      "multiplier": 20,
+      "displayMultiplier": "20x"
+    },
+    "second_year": {
+      "id": "second_year",
+      "label": "2nd Year",
+      "shortLabel": "2nd Year",
+      "multiplier": 3,
+      "displayMultiplier": "3x"
+    },
+    "vet": {
+      "id": "vet",
+      "label": "Vet",
+      "shortLabel": "Vet",
+      "multiplier": 1,
+      "displayMultiplier": "1x"
+    }
+  },
+  "cardAttributes": {
+    "chase_case_hit": {
+      "id": "chase_case_hit",
+      "label": "Chase Insert / Iconic Case Hit (e.g., Kaboom)",
+      "shortLabel": "Chase / Case Hit",
+      "multiplier": 50,
+      "displayMultiplier": "50x",
+      "group": "special"
+    },
+    "rpa": {
+      "id": "rpa",
+      "label": "RPA (Rookie Patch Auto)",
+      "shortLabel": "RPA",
+      "multiplier": 50,
+      "displayMultiplier": "50x",
+      "group": "rpa"
+    },
+    "autograph": {
+      "id": "autograph",
+      "label": "Autograph",
+      "shortLabel": "Autograph",
+      "multiplier": 10,
+      "displayMultiplier": "10x",
+      "group": "hit"
+    },
+    "parallel_1_10": {
+      "id": "parallel_1_10",
+      "label": "#'d #1–10",
+      "shortLabel": "#1–10 Parallel",
+      "multiplier": 10,
+      "displayMultiplier": "10x",
+      "group": "parallel"
+    },
+    "parallel_11_25": {
+      "id": "parallel_11_25",
+      "label": "#'d #11–25",
+      "shortLabel": "#11–25 Parallel",
+      "multiplier": 7.5,
+      "displayMultiplier": "7.5x",
+      "group": "parallel"
+    },
+    "parallel_26_100": {
+      "id": "parallel_26_100",
+      "label": "#'d #26–100",
+      "shortLabel": "#26–100 Parallel",
+      "multiplier": 5,
+      "displayMultiplier": "5x",
+      "group": "parallel"
+    },
+    "jersey_match": {
+      "id": "jersey_match",
+      "label": "Parallel # Matches Jersey #",
+      "shortLabel": "Jersey # Match",
+      "multiplier": 3,
+      "displayMultiplier": "3x",
+      "group": "bonus"
+    },
+    "rare_hot_insert_set": {
+      "id": "rare_hot_insert_set",
+      "label": "Rare/Hot insert set",
+      "shortLabel": "Rare/Hot insert set",
+      "multiplier": 5,
+      "displayMultiplier": "5x",
+      "group": "insert"
+    },
+    "jersey_card": {
+      "id": "jersey_card",
+      "label": "Jersey / Patch Card",
+      "shortLabel": "Jersey / Patch",
+      "multiplier": 5,
+      "displayMultiplier": "5x",
+      "group": "hit"
+    },
+    "insert": {
+      "id": "insert",
+      "label": "Insert",
+      "shortLabel": "Insert",
+      "multiplier": 2,
+      "displayMultiplier": "2x",
+      "group": "insert"
+    },
+    "color_parallel": {
+      "id": "color_parallel",
+      "label": "Color Parallel",
+      "shortLabel": "Color Parallel",
+      "multiplier": 2,
+      "displayMultiplier": "2x",
+      "group": "insert"
+    },
+    "base": {
+      "id": "base",
+      "label": "Base",
+      "shortLabel": "Base",
+      "multiplier": 1,
+      "displayMultiplier": "1x",
+      "group": "base"
+    }
+  },
+  "lockouts": {
+    "rpaLocksCareerYear": "rookie",
+    "rpaLocksAttributes": ["jersey_card", "autograph"],
+    "mutuallyExclusiveParallels": ["parallel_1_10", "parallel_11_25", "parallel_26_100"],
+    "rpaLockoutNote": "RPA already includes Rookie + Patch/Jersey + Autograph (locked to prevent double-counting).",
+    "rpaAutoSwitchNote": "Auto-switched to RPA (50x) — Rookie + Jersey/Patch + Auto already counts as an RPA."
+  },
+  "warnings": {
+    "roleRiskTitle": "Low Hobby Premium & Injury Risk",
+    "roleRiskCopy": "Defensive players win games and Centers anchor teams, but the hobby rarely pays long-term premiums for them. A 3-and-D wing might drop 20 points here and there, yet he and the coach are just as happy with 2 blocks and 2 steals—and big men carry higher injury risk."
+  },
+  "formatProfiles": {
+    "basketball": {
+      "sectionLabels": {
+        "rawCondition": "Raw Condition",
+        "playerTier": "Player Tier",
+        "prospectMultiplier": "Prospect Multiplier",
+        "careerYear": "Career Year",
+        "cardAttributes": "Card Attributes",
+        "parallelBoxTitle": "NUMBERED PARALLEL TIER",
+        "parallelBoxHint": "Pick 1 print run",
+        "jerseyMatchExample": "e.g., #23/99 Jordan or #08/25 Kobe — stacks 3× on top of any parallel tier.",
+        "parallelCategory": "Numbered Parallel",
+        "bonusCategory": "Jersey # Bonus",
+        "rpaIncludedLabel": "Included in RPA",
+        "rpaLockTag": "RPA"
+      }
+    },
+    "baseball": {
+      "sectionLabels": {
+        "rawCondition": "Raw Condition",
+        "playerTier": "Player Tier",
+        "prospectMultiplier": "Prospect Multiplier",
+        "careerYear": "Career Year",
+        "cardAttributes": "Card Attributes",
+        "parallelBoxTitle": "NUMBERED PARALLEL TIER",
+        "parallelBoxHint": "Pick 1 print run",
+        "jerseyMatchExample": "e.g., #02/99 Jeter or #17/25 Ohtani — stacks 3× on top of any parallel tier.",
+        "parallelCategory": "Numbered Parallel",
+        "bonusCategory": "Jersey # Bonus",
+        "rpaIncludedLabel": "Included in RPA",
+        "rpaLockTag": "RPA"
+      },
+      "prospectMultipliers": {
+        "generational": {
+          "label": "Generational / #1 Overall (Bowman 1st)",
+          "shortLabel": "Generational"
+        },
+        "top20_eye_test": {
+          "label": "1st Round / Top-100 Prospect (Bowman 1st / Chrome)",
+          "shortLabel": "1st Rd / Top-100"
+        },
+        "role_risk": {
+          "label": "Pitcher / Glove-First / Role Risk",
+          "shortLabel": "Pitcher / Glove Risk"
+        }
+      },
+      "careerYears": {
+        "rookie": {
+          "label": "Rookie / Bowman 1st",
+          "shortLabel": "Rookie / 1st"
+        }
+      },
+      "cardAttributes": {
+        "chase_case_hit": {
+          "label": "Chase Insert / Case Hit (e.g., Bowman 1st Super / HFA)",
+          "shortLabel": "Chase / Case Hit"
+        },
+        "color_parallel": {
+          "label": "Color Parallel (Bowman Chrome / Refractor)",
+          "shortLabel": "Color / Chrome"
+        }
+      },
+      "warnings": {
+        "roleRiskTitle": "Pitcher Injury & Glove-First Hobby Risk",
+        "roleRiskCopy": "Pitchers carry elevated arm-injury risk and defense-first fielders rarely command long-term hobby premiums compared to five-tool bats and flagship Bowman 1st / Chrome hitters."
+      }
+    },
+    "football": {
+      "sectionLabels": {
+        "rawCondition": "Raw Condition",
+        "playerTier": "Player Tier",
+        "prospectMultiplier": "Prospect Multiplier",
+        "careerYear": "Career Year",
+        "cardAttributes": "Card Attributes",
+        "parallelBoxTitle": "NUMBERED PARALLEL TIER",
+        "parallelBoxHint": "Pick 1 print run",
+        "jerseyMatchExample": "e.g., #12/99 Brady or #15/25 Mahomes — stacks 3× on top of any parallel tier.",
+        "parallelCategory": "Numbered Parallel",
+        "bonusCategory": "Jersey # Bonus",
+        "rpaIncludedLabel": "Included in RPA",
+        "rpaLockTag": "RPA"
+      },
+      "prospectMultipliers": {
+        "generational": {
+          "label": "Generational Franchise QB / Skill",
+          "shortLabel": "Generational QB/Skill"
+        },
+        "top20_eye_test": {
+          "label": "1st-Round QB / Skill (\"You See Something\")",
+          "shortLabel": "1st-Rd QB / Skill"
+        },
+        "role_risk": {
+          "label": "QB / Skill vs. Defensive / Trench Risk",
+          "shortLabel": "Defensive / Trench Risk"
+        }
+      },
+      "cardAttributes": {
+        "chase_case_hit": {
+          "label": "Chase Insert / Case Hit (e.g., Downtown / Kaboom)",
+          "shortLabel": "Chase / Case Hit"
+        },
+        "rpa": {
+          "label": "RPA (Rookie Patch Auto — NT / Flawless)",
+          "shortLabel": "RPA"
+        }
+      },
+      "warnings": {
+        "roleRiskTitle": "QB / Skill vs. Defensive / Trench Risk",
+        "roleRiskCopy": "Football hobby demand concentrates heavily in franchise QBs and explosive skill-position playmakers. Defensive stars and linemen win games, yet their cards rarely hold long-term hobby multipliers—and trench/RB wear adds injury risk."
+      }
+    },
+    "tcg": {
+      "sectionLabels": {
+        "rawCondition": "Raw Condition",
+        "playerTier": "Card / Subject Tier",
+        "prospectMultiplier": "Spec / Set Prospect Multiplier",
+        "careerYear": "Print Era",
+        "cardAttributes": "Card Attributes",
+        "parallelBoxTitle": "SERIAL / TROPHY TIER",
+        "parallelBoxHint": "Pick 1 print run",
+        "jerseyMatchExample": "e.g., #001/100 Alpha or Set # match — stacks 3× on top of any serial/trophy tier.",
+        "parallelCategory": "Serial / Trophy",
+        "bonusCategory": "Serial # Bonus",
+        "rpaIncludedLabel": "Included in Grail",
+        "rpaLockTag": "Grail"
+      },
+      "rawConditions": {
+        "raw_small_issues": {
+          "label": "Edge / Surface Issues",
+          "shortLabel": "Edge / Surface Issues"
+        },
+        "raw_damaged": {
+          "label": "Damaged",
+          "shortLabel": "Damaged"
+        }
+      },
+      "playerTiers": {
+        "goat": {
+          "label": "Meta Icon / Chase",
+          "shortLabel": "Meta Icon / Chase"
+        },
+        "hof": {
+          "label": "Staple Legend",
+          "shortLabel": "Staple Legend"
+        },
+        "star": {
+          "label": "Playable Staple",
+          "shortLabel": "Playable Staple"
+        },
+        "prospect": {
+          "label": "Spec / Set Prospect",
+          "shortLabel": "Spec / Set Prospect"
+        },
+        "common": {
+          "label": "Bulk",
+          "shortLabel": "Bulk"
+        }
+      },
+      "prospectMultipliers": {
+        "generational": {
+          "label": "Flagship Mascot / Iconic Spec",
+          "shortLabel": "Flagship Spec"
+        },
+        "top20_eye_test": {
+          "label": "Set Chase / Meta Breakout",
+          "shortLabel": "Meta Breakout"
+        },
+        "role_risk": {
+          "label": "Reprint / Rotation / Niche Risk",
+          "shortLabel": "Reprint / Niche Risk"
+        }
+      },
+      "careerYears": {
+        "rookie": {
+          "label": "1st Edition",
+          "shortLabel": "1st Edition"
+        },
+        "second_year": {
+          "label": "Unlimited / Wave 2",
+          "shortLabel": "Unlimited / Wave 2"
+        },
+        "vet": {
+          "label": "Standard Set",
+          "shortLabel": "Standard Set"
+        }
+      },
+      "cardAttributes": {
+        "chase_case_hit": {
+          "label": "Alt Art / Chase",
+          "shortLabel": "Alt Art / Chase"
+        },
+        "rpa": {
+          "label": "1st Ed Signed / Sketch Grail",
+          "shortLabel": "1st Ed Signed Grail"
+        },
+        "autograph": {
+          "label": "Signed / Artist Proof",
+          "shortLabel": "Signed / Artist Proof"
+        },
+        "parallel_1_10": {
+          "label": "Serial / Trophy #1–10",
+          "shortLabel": "#1–10 Serial"
+        },
+        "parallel_11_25": {
+          "label": "Serial / Trophy #11–25",
+          "shortLabel": "#11–25 Serial"
+        },
+        "parallel_26_100": {
+          "label": "Serial / Trophy #26–100",
+          "shortLabel": "#26–100 Serial"
+        },
+        "jersey_match": {
+          "label": "Serial # Matches Set / Alpha #",
+          "shortLabel": "Serial # Match"
+        },
+        "rare_hot_insert_set": {
+          "label": "Rare/Hot insert set",
+          "shortLabel": "Rare/Hot insert set"
+        },
+        "jersey_card": {
+          "label": "Event / Promo Stamp",
+          "shortLabel": "Event / Promo Stamp"
+        },
+        "insert": {
+          "label": "Secret / Full Art",
+          "shortLabel": "Secret / Full Art"
+        },
+        "color_parallel": {
+          "label": "Foil / Reverse",
+          "shortLabel": "Foil / Reverse"
+        },
+        "base": {
+          "label": "Base",
+          "shortLabel": "Base"
+        }
+      },
+      "lockouts": {
+        "rpaLockoutNote": "1st Ed Signed Grail already includes 1st Edition + Event Stamp + Signed / Artist Proof (locked to prevent double-counting).",
+        "rpaAutoSwitchNote": "Auto-switched to 1st Ed Signed Grail (50x) — 1st Edition + Event Stamp + Signed / Artist Proof already counts as a combined grail."
+      },
+      "warnings": {
+        "roleRiskTitle": "Reprint & Meta Rotation Risk",
+        "roleRiskCopy": "Short-term tournament spikes fade quickly after set rotation or heavy reprints. Long-term TCG multipliers concentrate in iconic characters, scarce 1st Edition prints, and low-pop trophy or serialized chases."
+      }
+    }
+  },
+  "tiers": {
+    "below_bar": {
+      "id": "below_bar",
+      "minMultiplier": 0,
+      "rangeLabel": "0–149×",
+      "shortLabel": "Debate Investing",
+      "label": "Seriously debate investing.",
+      "copy": "Chances of growth are low."
+    },
+    "grading_zone": {
+      "id": "grading_zone",
+      "minMultiplier": 150,
+      "rangeLabel": "150–299×",
+      "shortLabel": "Growth & Grading",
+      "label": "Potential for growth and grading multiplier.",
+      "copy": ""
+    },
+    "blue_chip": {
+      "id": "blue_chip",
+      "minMultiplier": 300,
+      "rangeLabel": "300–999×",
+      "shortLabel": "Real Find",
+      "label": "This card has growth potential, even raw.",
+      "copy": "Look into grading. You have a real find!"
+    },
+    "serious_collector": {
+      "id": "serious_collector",
+      "minMultiplier": 1000,
+      "rangeLabel": "1K–2.9K×",
+      "shortLabel": "Investment Piece",
+      "label": "You are a serious collector with a real investment piece! Congrats!",
+      "copy": ""
+    },
+    "grade_now": {
+      "id": "grade_now",
+      "minMultiplier": 3000,
+      "rangeLabel": "3K–19.9K×",
+      "shortLabel": "Grade This Card!",
+      "label": "Everyone is jealous! Grade this card!",
+      "copy": ""
+    },
+    "certified_grail": {
+      "id": "certified_grail",
+      "minMultiplier": 20000,
+      "rangeLabel": "20K×+",
+      "shortLabel": "Certified GRAIL",
+      "label": "This GRAIL broke the METER! Keep it in a Fireproof Safe!",
+      "copy": ""
+    }
+  },
+  "collectorOverride": {
+    "buttonLabel": "I'm a collector & just want this card",
+    "activeHint": "Collector Mode ON · Tap to unlock",
+    "bannerText": "Collect What You Like!.... but if you want to invest lets keep on looking."
+  }
+}
