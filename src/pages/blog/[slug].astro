@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AdSlot from '../../components/AdSlot.astro';
+import AdSlot, { type BannerKey } from '../../components/AdSlot.astro';
 import { TRUTH_ABOUT_HOBBY_POSTS, type HobbyPost } from '../../data/truthAboutHobbyPosts';
 
 export function getStaticPaths() {
@@ -21,6 +21,8 @@ interface Props {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
+const BLOG_BANNERS: readonly BannerKey[] = ['gc', 'dgr', 'gd', 'iq'];
+const midBanner = BLOG_BANNERS[(post.number - 1) % BLOG_BANNERS.length];
 ---
 
 <BaseLayout
@@ -42,7 +44,7 @@ const { post, prevPost, nextPost } = Astro.props;
     ))}
 
     <!-- 1 mid-article banner -->
-    <AdSlot variant="mid-article" />
+    <AdSlot variant="mid-article" banner={midBanner} />
 
     {post.bodyParagraphs.map((paragraph) => (
       <p class="article-p">{paragraph}</p>

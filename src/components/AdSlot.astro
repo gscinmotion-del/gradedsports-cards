@@ -1,54 +1,137 @@
 ---
+export type BannerKey = 'dgr' | 'gd' | 'iq' | 'gc';
+
 interface Props {
   variant: 'hero-banner' | 'mid-article';
+  banner?: BannerKey;
 }
 
-const { variant } = Astro.props;
-const label =
-  variant === 'hero-banner'
-    ? 'Sponsored Partner Banner Slot (Slim Below-Hero Placement)'
-    : 'Mid-Article Ad Slot (Static Non-Sticky Placement)';
+const PROMO_BANNERS: Record<
+  BannerKey,
+  {
+    href: string;
+    alt: string;
+    desktopWebp: string;
+    desktopJpg: string;
+    mobileWebp: string;
+    mobileJpg: string;
+  }
+> = {
+  dgr: {
+    href: 'https://www.gradedsports.cards/dgr',
+    alt: 'Daily Genius Run — The 3-Minute Daily Trivia Speedrun by GSC In Motion. Free on iOS and Android.',
+    desktopWebp: '/banners/dgr-banner.webp',
+    desktopJpg: '/banners/dgr-banner.jpg',
+    mobileWebp: '/banners/dgr-banner-mobile.webp',
+    mobileJpg: '/banners/dgr-banner-mobile.jpg',
+  },
+  gd: {
+    href: 'https://www.gradedsports.cards/gd',
+    alt: 'Genius Doku — The Daily 7x7 Logic Grid Puzzle by GSC In Motion. Free on iOS and Android.',
+    desktopWebp: '/banners/gd-banner.webp',
+    desktopJpg: '/banners/gd-banner.jpg',
+    mobileWebp: '/banners/gd-banner-mobile.webp',
+    mobileJpg: '/banners/gd-banner-mobile.jpg',
+  },
+  iq: {
+    href: 'https://www.gradedsports.cards/iq',
+    alt: 'My True IQ — Daily Cognitive Brain and Aptitude Test by GSC In Motion. Free on iOS and Android.',
+    desktopWebp: '/banners/iq-banner.webp',
+    desktopJpg: '/banners/iq-banner.jpg',
+    mobileWebp: '/banners/iq-banner-mobile.webp',
+    mobileJpg: '/banners/iq-banner-mobile.jpg',
+  },
+  gc: {
+    href: 'https://www.gradedsports.cards/gc',
+    alt: 'Genius Crossword — The Daily 5-Minute Word Sprint by GSC In Motion. Free on iOS and Android.',
+    desktopWebp: '/banners/gc-banner.webp',
+    desktopJpg: '/banners/gc-banner.jpg',
+    mobileWebp: '/banners/gc-banner-mobile.webp',
+    mobileJpg: '/banners/gc-banner-mobile.jpg',
+  },
+};
+
+const { variant, banner = 'dgr' } = Astro.props;
+const promo = PROMO_BANNERS[banner];
 ---
 
-<aside class:list={['ad-slot', variant]} aria-label="Advertisement">
-  <span class="ad-kicker">AD / PARTNER SLOT</span>
-  <p class="ad-label">{label}</p>
+<aside class:list={['ad-slot-promo', variant]} aria-label="GSC In Motion App Promotion">
+  <div class="promo-meta">
+    <span class="promo-dot" aria-hidden="true"></span>
+    <span>GSC IN MOTION • FEATURED APP</span>
+  </div>
+  <a href={promo.href} class="promo-link">
+    <picture class="promo-picture">
+      <source media="(max-width: 639px)" srcset={promo.mobileWebp} type="image/webp" />
+      <source media="(max-width: 639px)" srcset={promo.mobileJpg} type="image/jpeg" />
+      <source srcset={promo.desktopWebp} type="image/webp" />
+      <img
+        src={promo.desktopJpg}
+        alt={promo.alt}
+        width="1200"
+        height="150"
+        loading="lazy"
+        decoding="async"
+        class="promo-img"
+      />
+    </picture>
+  </a>
 </aside>
 
 <style>
-  .ad-slot {
+  .ad-slot-promo {
     width: 100%;
-    border: 1px dashed var(--border-recessed);
-    border-radius: 12px;
-    background: var(--bg-surface-recessed);
-    padding: 10px 14px;
-    text-align: center;
     margin: 14px 0;
   }
 
-  .ad-slot.hero-banner {
-    min-height: 58px;
+  .ad-slot-promo.mid-article {
+    margin: 18px 0;
   }
 
-  .ad-slot.mid-article {
-    min-height: 92px;
+  .promo-meta {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .ad-kicker {
-    display: block;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
     font-size: 0.65rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #9ca3af;
+    color: var(--text-muted, #9ca3af);
   }
 
-  .ad-label {
-    margin: 2px 0 0;
-    font-size: 0.8rem;
-    color: #cbd5e1;
-    font-weight: 600;
+  .promo-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--slab-red, #be0000);
+    flex-shrink: 0;
+  }
+
+  .promo-link {
+    display: block;
+    min-height: 44px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle, #2e3440);
+    background: var(--bg-surface-recessed, #171a20);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .promo-link:hover,
+  .promo-link:focus-visible {
+    border-color: var(--gold-accent, #c9a84c);
+    outline: none;
+  }
+
+  .promo-picture {
+    display: block;
+    width: 100%;
+  }
+
+  .promo-img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 </style>
