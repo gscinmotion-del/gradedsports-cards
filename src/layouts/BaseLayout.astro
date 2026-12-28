@@ -18,6 +18,7 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://www.gradedsports.cards';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).toString();
 const ogAvatarUrl = `${siteUrl}/brand/og-avatar.png`;
 const logoUrl = `${siteUrl}/brand/icon-512.png`;
 
@@ -58,7 +59,9 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Ethan Jaynes" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="GradedSports.Cards" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
